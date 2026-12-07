@@ -12136,4 +12136,6 @@
     <string name="AdsInfoCompactLaunchTitle">Easy to Launch</string>
     <string name="AdsInfoCompactLaunchText">Anyone can launch ads — even with minimal budgets.</string>
     <string name="AdsInfoCompactButton">Launch your Ad</string>
+    <string name="AccDescrHideKeyboard">Hide keyboard</string>
+    <string name="AccDescrSearchFilters">Search filters</string>
 </resources>

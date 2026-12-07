@@ -245,6 +245,15 @@ android {
 
     defaultConfig.applicationId = APP_PACKAGE
 
+    def tiqApiId = properties != null ? properties.getProperty("API_ID") : null
+    if (tiqApiId == null || tiqApiId.trim().isEmpty()) tiqApiId = System.getenv("API_ID")
+    if (tiqApiId == null || tiqApiId.trim().isEmpty()) tiqApiId = "4"
+    def tiqApiHash = properties != null ? properties.getProperty("API_HASH") : null
+    if (tiqApiHash == null || tiqApiHash.trim().isEmpty()) tiqApiHash = System.getenv("API_HASH")
+    if (tiqApiHash == null || tiqApiHash.trim().isEmpty()) tiqApiHash = "014b35b6184100b085b0d0572f9b5103"
+    defaultConfig.buildConfigField "int", "TIQ_API_ID", tiqApiId.trim()
+    defaultConfig.buildConfigField "String", "TIQ_API_HASH", "\"" + tiqApiHash.trim() + "\""
+
     sourceSets {
 
         main {
