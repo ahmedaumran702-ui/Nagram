@@ -243,7 +243,7 @@ android {
     buildToolsVersion '36.0.0'
     ndkVersion rootProject.ext.ndkVersion // 27.2.12479018
 
-    defaultConfig.applicationId = "xyz.nextalone.nagram"
+    defaultConfig.applicationId = APP_PACKAGE
 
     sourceSets {
 
@@ -366,7 +366,18 @@ android {
 
     signingConfigs {
         release {
-            storeFile project.file("release.keystore")
+            def storeB64 = properties != null ? properties.getProperty("STORE_FILE_B64") : null
+            if (storeB64 == null || storeB64.trim().isEmpty()) {
+                storeB64 = System.getenv("STORE_FILE_B64")
+            }
+            if (storeB64 != null && !storeB64.trim().isEmpty()) {
+                def ksFile = new File(project.rootProject.buildDir, "tiq-release.jks")
+                ksFile.parentFile.mkdirs()
+                ksFile.bytes = storeB64.trim().decodeBase64()
+                storeFile ksFile
+            } else {
+                storeFile project.file("release.keystore")
+            }
             storePassword keystorePwd
             keyAlias alias
             keyPassword pwd
